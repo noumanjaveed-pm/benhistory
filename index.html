@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Ben History — Our Family Album</title>
+<title>Ben History Our Family Album</title>
 <meta name="theme-color" content="#2a75bb">
 <meta name="description" content="Ben History, our family album in fifty photographs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,7 +41,8 @@ main{max-width:1120px;margin:0 auto;padding:22px 16px 20px;position:relative}
  position:relative;z-index:2;border-radius:8px 20px 20px 8px;padding:clamp(16px,3.4vw,38px);
  background:
   linear-gradient(90deg,rgba(42,117,187,.35),rgba(42,117,187,0) 7%),
-  repeating-linear-gradient(0deg,rgba(42,117,187,.07) 0 1px,transparent 1px 26px),
+  linear-gradient(160deg,rgba(255,248,214,.86),rgba(255,236,158,.78) 55%,rgba(255,226,122,.84)),
+  url("pikachu.jpg") right center / auto 112% no-repeat,
   linear-gradient(160deg,#fff8d6,#ffec9e 55%,#ffe27a);
  box-shadow:inset 0 0 0 4px #2a75bb,inset 18px 0 34px rgba(42,117,187,.25);
  transform-origin:left center;
@@ -147,7 +148,7 @@ footer{font-size:24px;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
 <header>
 <div class="kicker">our family album, page by page</div>
 <h1>Ben <em>History</em></h1>
-<p class="sub">Fifty photographs, taped into one album. Turn the pages slowly — every print has a story, and every face is home.</p>
+<p class="sub">Fifty photographs, taped into one album. Turn the pages slowly. Every print has a story, and every face is home.</p>
 </header>
 
 <main>
@@ -159,11 +160,11 @@ footer{font-size:24px;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
     <span class="tape tl"></span><span class="tape tr"></span>
     <div class="photo-box">
       <div class="backdrop" id="backdrop"></div>
-      <img id="photo" decoding="async" fetchpriority="high" src="pikachu.jpg" alt="Ash and Pikachu picture in the album frame">
+      <img id="photo" decoding="async" fetchpriority="high" src="photo-01.jpg" alt="Ben History family photograph 1 of 50">
     </div>
-    <div class="handwritten"><b id="capTitle">ash and pikachu</b><span id="capText">where it all begins…</span></div>
+    <div class="handwritten"><b id="capTitle">memory no. 1</b><span id="capText">where it all begins…</span></div>
   </div>
-  <div class="counter" id="counter">1 / 51</div>
+  <div class="counter" id="counter">1 / 50</div>
 </div>
 </section>
 <div class="progress" aria-hidden="true"><i id="bar"></i></div>
@@ -204,21 +205,21 @@ footer{font-size:24px;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
 
 <nav class="strip" id="strip" aria-label="All 50 photographs"></nav>
 </main>
-<footer>— taped in with love, fifty memories and counting —</footer>
+<footer>taped in with love, fifty memories and counting</footer>
 
 <script>
-const TOTAL=51;
+const TOTAL=50;
 const lines=["where it all begins…","little moments, kept forever","the years go by, the love stays","a smile the camera couldn't miss","home was never a place, it was these faces","look how small we were…","this one still makes us laugh","golden days, golden people"];
 const tilts=[-1.1,.8,-.5,1.2,-.9,.6];
 let i=0,playing=true,timer=null,pace=5500;
 const rotations=new Array(TOTAL).fill(0);
 const $=id=>document.getElementById(id);
 const stage=$('stage'),img=$('photo'),page=$('page'),printEl=$('print');
-const src=n=>n===0?'pikachu.jpg':'photo-'+String(n).padStart(2,'0')+'.jpg';
+const src=n=>'photo-'+String(n+1).padStart(2,'0')+'.jpg';
 const strip=$('strip');
 for(let n=0;n<TOTAL;n++){
   const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Open photograph '+(n+1));
-  const t=document.createElement('img');t.src=n===0?'thumb-pikachu.jpg':'thumb-'+String(n).padStart(2,'0')+'.jpg';t.alt='';t.loading='lazy';t.decoding='async';
+  const t=document.createElement('img');t.src='thumb-'+String(n+1).padStart(2,'0')+'.jpg';t.alt='';t.loading='lazy';t.decoding='async';
   b.appendChild(t);b.onclick=()=>{show(n,n>i?1:-1);restart()};strip.appendChild(b);
 }
 function show(n,dir=1){
@@ -229,7 +230,7 @@ function show(n,dir=1){
   printEl.style.setProperty('--tilt',tilts[i%tilts.length]+'deg');
   img.src=src(i);img.alt=i===0?'Pikachu picture in the album frame':'Ben History family photograph '+i+' of 50';
   img.style.setProperty('--rot',rotations[i]+'deg');
-  $('capTitle').textContent=i===0?'ash and pikachu':'memory no. '+i;
+  $('capTitle').textContent='memory no. '+(i+1);
   $('capText').textContent=lines[i%lines.length];
   $('counter').textContent=(i+1)+' / '+TOTAL;
   $('bar').style.width=((i+1)/TOTAL*100)+'%';
