@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ben History — Our Family Album</title>
+<meta name="theme-color" content="#e9d9bd">
 <meta name="description" content="Ben History, our family album in fifty photographs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,8 +51,8 @@ main{max-width:1120px;margin:0 auto;padding:22px 16px 20px;position:relative}
 @keyframes turnPrev{0%{transform:rotateY(0)}45%{transform:rotateY(7deg) translateX(8px);filter:brightness(.96)}100%{transform:rotateY(0)}}
 .rings{position:absolute;left:14px;top:0;bottom:0;width:18px;display:flex;flex-direction:column;justify-content:space-evenly;z-index:3}
 .rings i{width:17px;height:17px;border-radius:50%;border:4px solid #a97b45;background:#f3e4c6;box-shadow:inset 0 2px 4px rgba(0,0,0,.25),0 1px 2px rgba(0,0,0,.2)}
-.stage{position:relative;margin:0 auto;width:min(100%,calc((100vh - 330px)*var(--ar,1.777)));aspect-ratio:var(--ar,16/9);max-height:calc(100vh - 300px);transition:aspect-ratio .75s cubic-bezier(.22,1,.36,1),width .75s cubic-bezier(.22,1,.36,1)}
-.stage.original{width:min(100%,900px);max-height:none}
+.stage{position:relative;margin:0 auto;width:min(100%,calc((100dvh - 320px)*var(--ar,1.777)));min-width:min(100%,260px);aspect-ratio:var(--ar,16/9);transition:aspect-ratio .75s cubic-bezier(.22,1,.36,1),width .75s cubic-bezier(.22,1,.36,1);touch-action:pan-y}
+.stage.original{width:min(100%,calc((100dvh - 320px)*var(--ar,1.333)),900px)}
 .print{
  position:absolute;inset:0;background:#fffdf7;padding:clamp(10px,2vw,20px) clamp(10px,2vw,20px) clamp(46px,7vw,74px);
  box-shadow:0 18px 42px rgba(70,42,16,.35),0 3px 10px rgba(70,42,16,.25);
@@ -71,6 +72,7 @@ main{max-width:1120px;margin:0 auto;padding:22px 16px 20px;position:relative}
 .handwritten{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:space-between;align-items:end;gap:14px;padding:0 clamp(14px,3vw,30px);font-family:Caveat,cursive;color:#4a3421}
 .handwritten b{font-size:clamp(28px,4.6vw,44px);line-height:1;font-weight:700;transform:rotate(-1.2deg)}
 .handwritten span{font-size:clamp(19px,2.8vw,27px);color:#7c5a35;transform:rotate(-1deg);text-align:right}
+.progress{height:6px;background:rgba(122,75,40,.18);border-radius:99px;overflow:hidden;margin:18px 4px 0}.progress i{display:block;height:100%;width:2%;background:linear-gradient(90deg,#8a5426,#d9a45b);border-radius:99px;transition:width .6s cubic-bezier(.22,1,.36,1)}
 .counter{position:absolute;top:14px;right:18px;z-index:5;font-family:Caveat,cursive;font-size:26px;color:#fff8ea;background:rgba(74,45,22,.72);padding:2px 14px 5px;border-radius:999px;transform:rotate(2deg)}
 
 /* ---- controls, like notes tucked into the album ---- */
@@ -96,7 +98,33 @@ input[type=range]{accent-color:#8a5426;width:170px}
 footer{text-align:center;font-family:Caveat,cursive;font-size:27px;color:#6d4a26;padding:6px 20px 38px;transform:rotate(-1deg)}
 .floaty{position:fixed;z-index:1;border-radius:50%;background:radial-gradient(circle,rgba(255,236,190,.95),rgba(255,236,190,0) 70%);pointer-events:none;animation:floaty 11s ease-in-out infinite alternate}
 @keyframes floaty{from{transform:translateY(16px)}to{transform:translateY(-26px)}}
-@media(max-width:640px){.stage{max-height:58vh}.row label{min-width:100%}.rings{display:none}.page{padding-left:16px}}
+@media(max-width:700px){
+ header{padding:22px 14px 0}.sub{font-size:14.5px;line-height:1.55}
+ main{padding:16px 10px 14px}
+ .album::before,.album::after{inset:8px -3px -8px}
+ .page{padding:14px 12px 18px;border-radius:8px 16px 16px 8px}
+ .rings{display:none}
+ .stage{width:min(100%,calc((100dvh - 285px)*var(--ar,1.777)))}
+ .stage.original{width:min(100%,calc((100dvh - 285px)*var(--ar,1.333)))}
+ .print{padding:8px 8px 54px}
+ .tape{width:76px;height:24px}.tape.tl{left:16px;top:-10px}.tape.tr{right:16px;top:-10px}
+ .handwritten{bottom:6px;padding:0 12px}.handwritten b{font-size:29px;white-space:nowrap}
+ .handwritten span{font-size:20px;line-height:1.05;max-width:52%}
+ .counter{top:8px;right:8px;font-size:21px;padding:1px 10px 3px}
+ .controls{gap:8px;margin-top:20px}
+ .controls button,.controls select{min-height:46px;padding:10px 14px}
+ .note{padding:17px 15px;transform:none}
+ .row{gap:7px}.row label{min-width:100%;font-size:27px}
+ .row button{min-height:44px;padding:9px 13px;flex:1 1 calc(33.333% - 7px)}
+ .row span{flex:1 1 100%}
+ input[type=range]{width:min(62vw,220px);height:32px}
+ .strip{gap:11px;padding:22px 4px 14px;-webkit-overflow-scrolling:touch}
+ .strip button{flex-basis:88px;height:72px}
+ .grain{display:none}
+ .backdrop{filter:blur(16px) brightness(.62)}
+ footer{font-size:24px;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+}
+@media(max-width:380px){.handwritten span{display:none}.row button{flex-basis:calc(50% - 7px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -124,6 +152,7 @@ footer{text-align:center;font-family:Caveat,cursive;font-size:27px;color:#6d4a26
   <div class="counter" id="counter">1 / 50</div>
 </div>
 </section>
+<div class="progress" aria-hidden="true"><i id="bar"></i></div>
 </div>
 
 <div class="controls" aria-label="Album controls">
@@ -190,8 +219,10 @@ function show(n,dir=1){
   $('capTitle').textContent='memory no. '+(i+1);
   $('capText').textContent=lines[i%lines.length];
   $('counter').textContent=(i+1)+' / '+TOTAL;
+  $('bar').style.width=((i+1)/TOTAL*100)+'%';
+  if(stage.classList.contains('original')){const im=new Image();im.onload=()=>{stage.style.aspectRatio=im.naturalWidth+'/'+im.naturalHeight;stage.style.setProperty('--ar',im.naturalWidth/im.naturalHeight)};im.src=src(i)}
   [...strip.children].forEach((b,k)=>b.classList.toggle('active',k===i));
-  strip.children[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+  const th=strip.children[i];strip.scrollTo({left:th.offsetLeft-strip.clientWidth/2+th.clientWidth/2,behavior:'smooth'});
   const nx=new Image();nx.src=src((i+1)%TOTAL);
 }
 function restart(){clearInterval(timer);if(playing)timer=setInterval(()=>show(i+1,1),pace)}
@@ -203,8 +234,8 @@ $('full').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();e
 document.querySelectorAll('#dims button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('#dims button').forEach(x=>x.classList.remove('active'));b.classList.add('active');
   const d=b.dataset.dim;
-  if(d==='original'){stage.classList.add('original');stage.style.aspectRatio='auto';img.style.maxHeight='72vh';}
-  else{stage.classList.remove('original');img.style.maxHeight='';stage.style.aspectRatio=d;const[a,c]=d.split('/').map(Number);stage.style.setProperty('--ar',a/c);}
+  if(d==='original'){stage.classList.add('original');if(img.naturalWidth){stage.style.aspectRatio=img.naturalWidth+'/'+img.naturalHeight;stage.style.setProperty('--ar',img.naturalWidth/img.naturalHeight)}}
+  else{stage.classList.remove('original');stage.style.aspectRatio=d;const[a,c]=d.split('/').map(Number);stage.style.setProperty('--ar',a/c);}
 });
 $('fitBtn').onclick=()=>{stage.classList.remove('fill');$('fitBtn').classList.add('active');$('fillBtn').classList.remove('active')};
 $('fillBtn').onclick=()=>{stage.classList.add('fill');$('fillBtn').classList.add('active');$('fitBtn').classList.remove('active')};
@@ -223,6 +254,7 @@ let tx=null;
 stage.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
 stage.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>45)show(i+(dx<0?1:-1),dx<0?1:-1);tx=null;restart()},{passive:true});
 for(let k=0;k<7;k++){const s=document.createElement('span');s.className='floaty';const z=60+Math.random()*150;s.style.cssText='width:'+z+'px;height:'+z+'px;left:'+(Math.random()*92)+'vw;top:'+(Math.random()*88)+'vh;animation-delay:'+(-Math.random()*9)+'s';document.body.appendChild(s)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)clearInterval(timer);else restart()});
 show(0,1);restart();
 </script>
 </body>
