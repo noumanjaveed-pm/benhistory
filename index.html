@@ -15,9 +15,14 @@ html,body{margin:0;min-height:100%}
 body{
  font-family:"Nunito Sans",system-ui,sans-serif;color:#f3e4c6;overflow-x:hidden;
  background:
-  linear-gradient(180deg,rgba(42,117,187,.28),rgba(255,203,5,.18) 55%,rgba(42,117,187,.34)),
-  url("pikachu.jpg") center top / cover no-repeat,
-  linear-gradient(180deg,#3d7dca,#ffcb05);
+  radial-gradient(circle at 12% 14%,#fff 0 34px,#222 35px 42px,transparent 43px),
+  radial-gradient(circle at 12% 14%,#e3350d 0 86px,#222 87px 94px,#f2f2f2 95px 150px,transparent 151px),
+  radial-gradient(circle at 90% 78%,#fff 0 26px,#222 27px 33px,transparent 34px),
+  radial-gradient(circle at 90% 78%,#e3350d 0 66px,#222 67px 73px,#f2f2f2 74px 116px,transparent 117px),
+  radial-gradient(circle at 84% 10%,rgba(255,203,5,.9) 0 12px,transparent 13px),
+  radial-gradient(circle at 6% 82%,rgba(255,203,5,.85) 0 10px,transparent 11px),
+  repeating-radial-gradient(circle at 28% 36%,rgba(255,255,255,.14) 0 3px,transparent 3px 26px),
+  linear-gradient(180deg,#3d7dca 0%,#2a75bb 46%,#7ac74f 46.2%,#4e9a3d 100%);
 }
 body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
  background-image:radial-gradient(rgba(255,220,170,.09) 1px,transparent 1.4px);background-size:7px 7px}
@@ -26,6 +31,7 @@ header{max-width:1120px;margin:0 auto;padding:34px 20px 4px;text-align:center;po
 h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(52px,9vw,104px);line-height:.92;margin:2px 0 8px;letter-spacing:-.02em;color:#ffcb05;text-shadow:3px 3px 0 #2a75bb,6px 6px 0 rgba(0,0,0,.28)}
 h1 em{font-style:italic;color:#fff}
 .sub{max-width:620px;margin:0 auto;line-height:1.65;color:#fff;text-shadow:1px 1px 3px rgba(0,0,0,.45);font-weight:700;font-size:16px}
+.theme-pic{max-width:760px;margin:20px auto 0;padding:0 16px}.theme-pic img{width:100%;height:auto;display:block;border:5px solid #222;border-radius:22px;box-shadow:0 18px 42px rgba(0,0,0,.35);background:#ffcb05}
 main{max-width:1120px;margin:0 auto;padding:22px 16px 20px;position:relative}
 
 /* ---- the album ---- */
@@ -144,6 +150,7 @@ footer{font-size:24px;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
 <h1>Ben <em>History</em></h1>
 <p class="sub">Fifty photographs, taped into one album. Turn the pages slowly — every print has a story, and every face is home.</p>
 </header>
+<figure class="theme-pic"><img src="pikachu.jpg" alt="Pikachu theme picture" decoding="async"></figure>
 
 <main>
 <div class="album">
