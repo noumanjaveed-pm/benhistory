@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ben History — Our Family Album</title>
-<meta name="theme-color" content="#2a1a10">
+<meta name="theme-color" content="#2a75bb">
 <meta name="description" content="Ben History, our family album in fifty photographs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,14 +15,14 @@ html,body{margin:0;min-height:100%}
 body{
  font-family:"Nunito Sans",system-ui,sans-serif;color:#f3e4c6;overflow-x:hidden;
  background:
-  radial-gradient(620px 300px at 18% 8%,rgba(146,96,52,.5),transparent 65%),
-  radial-gradient(760px 380px at 86% 22%,rgba(90,54,26,.55),transparent 62%),
-  radial-gradient(520px 260px at 62% 88%,rgba(122,76,38,.45),transparent 66%),
-  radial-gradient(380px 200px at 6% 76%,rgba(70,42,20,.6),transparent 64%),
-  repeating-radial-gradient(circle at 30% 40%,rgba(0,0,0,.14) 0 3px,transparent 3px 11px),
-  repeating-linear-gradient(97deg,rgba(0,0,0,.2) 0 2px,transparent 2px 13px),
-  repeating-linear-gradient(4deg,rgba(217,164,91,.05) 0 1px,transparent 1px 7px),
-  linear-gradient(165deg,#402a17,#2a1a10 46%,#180d06);
+  radial-gradient(circle at 12% 14%,#fff 0 34px,#222 35px 42px,transparent 43px),
+  radial-gradient(circle at 12% 14%,#e3350d 0 86px,#222 87px 94px,#f2f2f2 95px 150px,transparent 151px),
+  radial-gradient(circle at 90% 78%,#fff 0 26px,#222 27px 33px,transparent 34px),
+  radial-gradient(circle at 90% 78%,#e3350d 0 66px,#222 67px 73px,#f2f2f2 74px 116px,transparent 117px),
+  radial-gradient(circle at 84% 10%,rgba(255,203,5,.9) 0 12px,transparent 13px),
+  radial-gradient(circle at 6% 82%,rgba(255,203,5,.85) 0 10px,transparent 11px),
+  repeating-radial-gradient(circle at 28% 36%,rgba(255,255,255,.14) 0 3px,transparent 3px 26px),
+  linear-gradient(180deg,#3d7dca 0%,#2a75bb 46%,#7ac74f 46.2%,#4e9a3d 100%);
 }
 body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
  background-image:radial-gradient(rgba(255,220,170,.09) 1px,transparent 1.4px);background-size:7px 7px}
@@ -30,10 +30,10 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;mi
  background:repeating-conic-gradient(rgba(60,40,20,.12) 0 .0001turn,transparent .0001turn .0002turn);background-size:180px 180px;animation:grain 1.2s steps(3) infinite}
 @keyframes grain{50%{transform:translate(3px,-2px)}}
 header{max-width:1120px;margin:0 auto;padding:34px 20px 4px;text-align:center;position:relative}
-.kicker{font-family:Caveat,cursive;font-size:clamp(24px,3.4vw,34px);color:#d9a45b;transform:rotate(-2deg)}
-h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(52px,9vw,104px);line-height:.92;margin:2px 0 8px;letter-spacing:-.02em;color:#f7ead2;text-shadow:0 3px 18px rgba(0,0,0,.55)}
-h1 em{font-style:italic;color:#d9a45b}
-.sub{max-width:620px;margin:0 auto;line-height:1.65;color:#d8c3a5;font-size:16px}
+.kicker{font-family:Caveat,cursive;font-size:clamp(24px,3.4vw,34px);color:#ffcb05;transform:rotate(-2deg);text-shadow:2px 2px 0 #2a75bb}
+h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(52px,9vw,104px);line-height:.92;margin:2px 0 8px;letter-spacing:-.02em;color:#ffcb05;text-shadow:3px 3px 0 #2a75bb,6px 6px 0 rgba(0,0,0,.28)}
+h1 em{font-style:italic;color:#fff}
+.sub{max-width:620px;margin:0 auto;line-height:1.65;color:#fff;text-shadow:1px 1px 3px rgba(0,0,0,.45);font-weight:700;font-size:16px}
 main{max-width:1120px;margin:0 auto;padding:22px 16px 20px;position:relative}
 
 /* ---- the album ---- */
@@ -108,7 +108,7 @@ input[type=range]{accent-color:#8a5426;width:170px}
 input[type=range]{-webkit-appearance:none;appearance:none;height:8px;border-radius:99px;background:linear-gradient(90deg,#8a5426,#d9a45b);outline:none}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff8ea;border:3px solid #8a5426;box-shadow:0 2px 8px rgba(0,0,0,.35);cursor:pointer}
 input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff8ea;border:3px solid #8a5426;cursor:pointer}
-footer{text-align:center;font-family:Caveat,cursive;font-size:27px;color:#d9a45b;padding:6px 20px 38px;transform:rotate(-1deg)}
+footer{text-align:center;font-family:Caveat,cursive;font-size:27px;color:#fff;text-shadow:1px 1px 3px rgba(0,0,0,.5);padding:6px 20px 38px;transform:rotate(-1deg)}
 @media(max-width:700px){
  header{padding:22px 14px 0}.sub{font-size:14.5px;line-height:1.55}
  main{padding:16px 10px 14px}
