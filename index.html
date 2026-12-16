@@ -109,8 +109,6 @@ input[type=range]{-webkit-appearance:none;appearance:none;height:8px;border-radi
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff8ea;border:3px solid #8a5426;box-shadow:0 2px 8px rgba(0,0,0,.35);cursor:pointer}
 input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff8ea;border:3px solid #8a5426;cursor:pointer}
 footer{text-align:center;font-family:Caveat,cursive;font-size:27px;color:#d9a45b;padding:6px 20px 38px;transform:rotate(-1deg)}
-.floaty{position:fixed;z-index:1;border-radius:50%;background:radial-gradient(circle,rgba(255,236,190,.95),rgba(255,236,190,0) 70%);pointer-events:none;animation:floaty 11s ease-in-out infinite alternate}
-@keyframes floaty{from{transform:translateY(16px)}to{transform:translateY(-26px)}}
 @media(max-width:700px){
  header{padding:22px 14px 0}.sub{font-size:14.5px;line-height:1.55}
  main{padding:16px 10px 14px}
@@ -275,7 +273,6 @@ addEventListener('keydown',e=>{
 let tx=null;
 stage.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
 stage.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>45)show(i+(dx<0?1:-1),dx<0?1:-1);tx=null;restart()},{passive:true});
-for(let k=0;k<7;k++){const s=document.createElement('span');s.className='floaty';const z=60+Math.random()*150;s.style.cssText='width:'+z+'px;height:'+z+'px;left:'+(Math.random()*92)+'vw;top:'+(Math.random()*88)+'vh;animation-delay:'+(-Math.random()*9)+'s';document.body.appendChild(s)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)clearInterval(timer);else restart()});
 show(0,1);restart();
 </script>
