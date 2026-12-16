@@ -159,9 +159,9 @@ footer{font-size:24px;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
     <span class="tape tl"></span><span class="tape tr"></span>
     <div class="photo-box">
       <div class="backdrop" id="backdrop"></div>
-      <img id="photo" decoding="async" fetchpriority="high" src="pikachu.jpg" alt="Pikachu picture in the album frame">
+      <img id="photo" decoding="async" fetchpriority="high" src="pikachu.jpg" alt="Ash and Pikachu picture in the album frame">
     </div>
-    <div class="handwritten"><b id="capTitle">pikachu</b><span id="capText">where it all begins…</span></div>
+    <div class="handwritten"><b id="capTitle">ash and pikachu</b><span id="capText">where it all begins…</span></div>
   </div>
   <div class="counter" id="counter">1 / 51</div>
 </div>
@@ -229,7 +229,7 @@ function show(n,dir=1){
   printEl.style.setProperty('--tilt',tilts[i%tilts.length]+'deg');
   img.src=src(i);img.alt=i===0?'Pikachu picture in the album frame':'Ben History family photograph '+i+' of 50';
   img.style.setProperty('--rot',rotations[i]+'deg');
-  $('capTitle').textContent=i===0?'pikachu':'memory no. '+i;
+  $('capTitle').textContent=i===0?'ash and pikachu':'memory no. '+i;
   $('capText').textContent=lines[i%lines.length];
   $('counter').textContent=(i+1)+' / '+TOTAL;
   $('bar').style.width=((i+1)/TOTAL*100)+'%';
