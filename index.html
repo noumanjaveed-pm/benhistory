@@ -71,7 +71,7 @@ main{max-width:1120px;margin:0 auto;padding:22px 16px 20px;position:relative}
 .photo-box{position:relative;width:100%;height:100%;overflow:hidden;background:#2b2119}
 .backdrop{position:absolute;inset:-36px;background-size:cover;background-position:center;filter:blur(26px) brightness(.6);transform:scale(1.12)}
 .photo-box img{position:relative;width:100%;height:100%;object-fit:contain;display:block;transform:rotate(var(--rot,0deg)) scale(var(--zoom,1));transition:transform .65s cubic-bezier(.22,1,.36,1);animation:flow var(--dur,5.5s) ease-in-out both}
-.stage.fill .photo-box img{object-fit:cover}
+.stage.fill .photo-box img{object-fit:cover;object-position:center 28%}
 @keyframes flow{from{opacity:.15;filter:blur(7px) sepia(.5)}22%{opacity:1;filter:blur(0) sepia(.12)}to{opacity:1;filter:sepia(.08)}}
 .handwritten{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:space-between;align-items:end;gap:14px;padding:0 clamp(14px,3vw,30px);font-family:Caveat,cursive;color:#4a3421}
 .handwritten b{font-size:clamp(28px,4.6vw,44px);line-height:1;font-weight:700;transform:rotate(-1.2deg)}
@@ -160,7 +160,7 @@ footer{font-size:24px;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
 <div class="album">
 <section class="page" id="page" aria-label="Family photo album">
 <div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<div class="stage fill" id="stage">
+<div class="stage original" id="stage">
   <div class="print" id="print">
     <span class="tape tl"></span><span class="tape tr"></span>
     <div class="photo-box">
@@ -188,16 +188,16 @@ footer{font-size:24px;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
 <h2>change the dimension ✎</h2>
 <p>Make the print fit any screen. <b>Fit</b> keeps the whole photograph, <b>Fill</b> crops it to the frame, and rotate straightens any sideways print.</p>
 <div class="row" id="dims"><label>frame</label>
-<button type="button" data-dim="original">Original</button>
-<button type="button" data-dim="16/9" class="active">16:9 Wide</button>
+<button type="button" data-dim="original" class="active">Original</button>
+<button type="button" data-dim="16/9">16:9 Wide</button>
 <button type="button" data-dim="4/3">4:3 Classic</button>
 <button type="button" data-dim="1/1">1:1 Square</button>
 <button type="button" data-dim="4/5">4:5 Portrait</button>
 <button type="button" data-dim="9/16">9:16 Story</button>
 </div>
 <div class="row"><label>photograph</label>
-<button type="button" id="fitBtn">Fit whole photo</button>
-<button type="button" id="fillBtn" class="active">Fill frame</button>
+<button type="button" id="fitBtn" class="active">Fit whole photo</button>
+<button type="button" id="fillBtn">Fill frame</button>
 <span style="font-weight:800;font-size:14px">Zoom <input type="range" id="zoom" min="80" max="160" value="100" aria-label="Photo zoom"> <span id="zoomVal">100%</span></span>
 </div>
 <div class="row"><label>rotate</label>
